@@ -13,7 +13,7 @@ jobs:
       id-token: write  # enable GitHub OIDC token issuance for this job
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 
     # get version from tag (e.g., v1.2.3 --> 1.2.3)
     - name: Get version
@@ -34,7 +34,7 @@ jobs:
 
     # build our library, run tests, and create the NuGet package
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
       with:
         dotnet-version: 9.0.x
     - name: Restore dependencies
@@ -48,7 +48,7 @@ jobs:
 
     # Get a short-lived NuGet API key
     - name: NuGet login (OIDC → temp API key)
-      uses: NuGet/login@v1
+      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
       id: login
       with:
         user: fiedlerd
